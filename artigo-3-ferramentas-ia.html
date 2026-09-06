@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas de IA para Devs | CodeX // IA</title>
+    <style>
+        :root {
+            --bg-color: #0B1120; --card-bg: #161B2E; --header-footer-bg: #070B16;
+            --text-color: #E2E8F0; --text-muted: #94A3B8; --primary-color: #3B82F6;
+            --primary-hover: #2563EB; --border-color: #1E293B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Inter', 'Segoe UI', sans-serif; line-height: 1.7;
+        }
+        header {
+            background-color: var(--header-footer-bg); border-bottom: 1px solid var(--border-color);
+            padding: 20px 5%; position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+        }
+        .logo { color: #FFF; text-decoration: none; font-size: 1.5rem; font-weight: 700; }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: #FFF; }
+        .btn-assinar {
+            background-color: var(--primary-color); color: #FFF; padding: 10px 20px;
+            border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+        }
+        .btn-assinar:hover { background-color: var(--primary-hover); }
+        
+        .article-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .meta-info {
+            display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        h1 { font-size: 2.5rem; color: #FFF; margin-bottom: 25px; line-height: 1.2; }
+        h2 { color: var(--primary-color); margin-top: 40px; margin-bottom: 15px; font-size: 1.8rem; }
+        p { margin-bottom: 20px; }
+        a { color: var(--primary-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        
+        .article-image { width: 100%; border-radius: 8px; margin: 30px 0; border: 1px solid var(--border-color); }
+        .highlight-box {
+            background-color: var(--card-bg); border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color); padding: 20px; margin: 30px 0; border-radius: 6px;
+        }
+        .highlight-box strong { color: #FFF; }
+        
+        .back-btn {
+            display: inline-block; margin-top: 40px; margin-bottom: 60px; padding: 12px 24px;
+            border: 1px solid var(--border-color); border-radius: 6px; text-decoration: none; color: var(--text-color);
+        }
+        .back-btn:hover { background-color: var(--card-bg); text-decoration: none; }
+
+        footer {
+            background-color: var(--header-footer-bg); border-top: 1px solid var(--border-color);
+            padding: 50px 5% 20px; margin-top: 60px;
+        }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-col h3 { color: #FFF; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col p, .footer-col ul li a { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { text-decoration: none; }
+        .footer-col ul li a:hover { color: var(--primary-color); }
+        .footer-bottom {
+            max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-muted); font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: flex-start; }
+            .nav-links { flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .footer-container { grid-template-columns: 1fr; }
+            .btn-assinar { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CODEX // IA</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Introdução</a></li>
+                <li><a href="artigo-2-pilares-ia.html">3 Pilares</a></li>
+                <li><a href="artigo-3-ferramentas-ia.html">Ferramentas</a></li>
+                <li><a href="#">Newsletter</a></li>
+            </ul>
+            <a href="#" class="btn-assinar">Assinar Blog</a>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="meta-info">
+            <span>PUBLICADO · 30/08/2026</span>
+            <span>TEMPO DE LEITURA · 7 MIN</span>
+            <span>CATEGORIA · INTELIGÊNCIA ARTIFICIAL</span>
+            <span>NÍVEL · INICIANTE</span>
+            <span>LOCAL · PARÁ / BR</span>
+        </div>
+
+        <h1>Inteligência Artificial na prática: Ferramentas que todo Dev iniciante deveria conhecer</h1>
+
+        <p>Nos <a href="artigo-2-pilares-ia.html">artigos anteriores</a>, nós entendemos o que é a Inteligência Artificial e como ela aprende através de Machine Learning, Deep Learning e PLN. Mas como toda essa teoria sai do papel e entra no nosso dia a dia como Desenvolvedores?</p>
+
+        <p>A verdade é que a IA já não é mais uma promessa futurista — ela é a nossa ferramenta de trabalho atual. Usada da forma certa, ela não substitui o programador, mas o transforma em um profissional muito mais rápido e eficiente. Vamos conhecer as principais ferramentas?</p>
+
+        <div class="highlight-box">
+            <strong>Regra de ouro:</strong> A IA é um copiloto, não o piloto. Ela está lá para te ajudar a escrever o código, mas você ainda é o responsável por revisar, entender e garantir que ele funcione.
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=1000&auto=format&fit=crop" alt="Programador usando computador" class="article-image">
+
+        <h2>1. GitHub Copilot</h2>
+        <p>O Copilot é como se fosse o recurso de "autocompletar" do seu celular, mas para código. Ele se integra ao seu editor (como o VS Code) e, enquanto você digita ou cria comentários, ele sugere linhas inteiras de código.</p>
+        <p><strong>Exemplo:</strong> Se você digitar um comentário <em>// função para validar CPF</em> em JavaScript, o Copilot pode escrever a função inteira para você. Para um iniciante, isso é incrível para aprender novas formas de estruturar a lógica e economizar tempo digitando código repetitivo.</p>
+
+        <img src="https://images.unsplash.com/photo-1629654290221-92d3f5a9e454?q=80&w=1000&auto=format&fit=crop" alt="Tela com código e inteligência artificial" class="article-image">
+
+        <h2>2. ChatGPT</h2>
+        <p>O ChatGPT se tornou o "mentor sênior" de muitos desenvolvedores juniores. Diferente do Copilot (que escreve no editor), você conversa com o ChatGPT.</p>
+        <p><strong>Como usar de forma inteligente:</strong> Em vez de chegar e pedir "faça esse site para mim", use-o para resolver bloqueios. Seu código deu um erro vermelho no terminal que você não entende? Copie o erro e o pedaço do código, cole no ChatGPT e pergunte: <em>"Por que esse erro está acontecendo e como posso resolver?"</em>. Ele vai explicar o problema e te dar a solução, e você ainda aprende no processo.</p>
+
+        <h2>3. Cursor (O Editor movido a IA)</h2>
+        <p>Se você ainda não ouviu falar do Cursor, vale a pena pesquisar. É um editor de código (baseado no VS Code) que foi construído do zero com IA embutida. Ele entende toda a base do seu código e permite que você peça para refatorar funções ou corrigir bugs com atalhos no teclado, sem precisar sair da sua tela de programação.</p>
+
+        <div class="highlight-box">
+            <strong>Cuidado com a "Ilusão da IA":</strong><br>
+            As IAs às vezes "alucinam", ou seja, inventam funções ou bibliotecas que não existem. Como Dev, nunca copie e cole código sem entender o que ele faz. Leia linha por linha. Se a IA sugeriu uma função nova, vá na documentação e veja se ela realmente existe.
+        </div>
+
+        <h2>Conclusão</h2>
+        <p>As ferramentas de IA são a maior alavanca de produtividade que já tivemos na história da programação. Ao adotar o GitHub Copilot, o ChatGPT ou o Cursor, você consegue focar na parte que realmente importa: a arquitetura, a lógica e a resolução de problemas do seu projeto.</p>
+        <p>Nos próximos artigos, vamos colocar isso em prática com um tutorial real. Até lá!</p>
+
+        <a href="index.html" class="back-btn">← Voltar para a Página Inicial</a>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>CODEX // IA</h3>
+                <p>Desmistificando a IA para iniciantes. Tecnologia, programação e inovação em um só lugar.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Tópicos</h3>
+                <ul>
+                    <li><a href="#">Inteligência Artificial</a></li>
+                    <li><a href="#">Ferramentas</a></li>
+                    <li><a href="#">Programação</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Blog</h3>
+                <ul>
+                    <li><a href="index.html">Últimas Publicações</a></li>
+                    <li><a href="#">Arquivo</a></li>
+                    <li><a href="#">Categorias</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <ul>
+                    <li><a href="#">Newsletter</a></li>
+                    <li><a href="#">Parcerias</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CodeX Blog. Todos os direitos reservados. Feito com 💙 no Pará / BR.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
