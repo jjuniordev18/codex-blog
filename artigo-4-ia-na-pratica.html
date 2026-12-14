@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA na prática sem deixar de pensar | CodeX // IA</title>
+    <meta name="description" content="Como usar Inteligência Artificial para aprender programação e ganhar produtividade sem virar refém da ferramenta: método, exemplos de prompts e checklist para devs iniciantes.">
+    <style>
+        :root {
+            --bg-color: #0B1120; --card-bg: #161B2E; --header-footer-bg: #070B16;
+            --text-color: #E2E8F0; --text-muted: #94A3B8; --primary-color: #3B82F6;
+            --primary-hover: #2563EB; --border-color: #1E293B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Inter', 'Segoe UI', sans-serif; line-height: 1.7;
+        }
+        header {
+            background-color: var(--header-footer-bg); border-bottom: 1px solid var(--border-color);
+            padding: 20px 5%; position: sticky; top: 0; z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+        }
+        .logo { color: #FFF; text-decoration: none; font-size: 1.5rem; font-weight: 700; }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: #FFF; }
+        .btn-assinar {
+            background-color: var(--primary-color); color: #FFF; padding: 10px 20px;
+            border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+        }
+        .btn-assinar:hover { background-color: var(--primary-hover); }
+        
+        .article-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .meta-info {
+            display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        h1 { font-size: 2.5rem; color: #FFF; margin-bottom: 25px; line-height: 1.2; }
+        h2 { color: var(--primary-color); margin-top: 40px; margin-bottom: 15px; font-size: 1.8rem; }
+        p { margin-bottom: 20px; }
+        a { color: var(--primary-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        
+        .article-image { width: 100%; border-radius: 8px; margin: 30px 0; border: 1px solid var(--border-color); }
+        .highlight-box {
+            background-color: var(--card-bg); border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color); padding: 20px; margin: 30px 0; border-radius: 6px;
+        }
+        .highlight-box strong { color: #FFF; }
+        
+        .back-btn {
+            display: inline-block; margin-top: 40px; margin-bottom: 60px; padding: 12px 24px;
+            border: 1px solid var(--border-color); border-radius: 6px; text-decoration: none; color: var(--text-color);
+        }
+        .back-btn:hover { background-color: var(--card-bg); text-decoration: none; }
+
+        footer {
+            background-color: var(--header-footer-bg); border-top: 1px solid var(--border-color);
+            padding: 50px 5% 20px; margin-top: 60px;
+        }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-col h3 { color: #FFF; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col p, .footer-col ul li a { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { text-decoration: none; }
+        .footer-col ul li a:hover { color: var(--primary-color); }
+        .footer-bottom {
+            max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-muted); font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: flex-start; }
+            .nav-links { flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .footer-container { grid-template-columns: 1fr; }
+            .btn-assinar { width: 100%; text-align: center; }
+        }
+
+        pre { background:#070B16; border:1px solid var(--border-color); border-radius:8px; padding:18px; overflow-x:auto; margin:20px 0; line-height:1.55; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.92em; }
+        .prompt-box { border:1px solid var(--border-color); border-radius:8px; padding:18px 20px; margin:16px 0; background:var(--card-bg); }
+        .prompt-box .label { font-size:.78rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+        .prompt-bad { border-left:4px solid #F87171; } .prompt-bad .label { color:#FCA5A5; }
+        .prompt-good { border-left:4px solid #34D399; } .prompt-good .label { color:#6EE7B7; }
+        ul.check { list-style:none; margin:0 0 20px; }
+        ul.check li { padding:10px 0 10px 32px; position:relative; border-bottom:1px solid var(--border-color); }
+        ul.check li::before { content:"✓"; position:absolute; left:4px; color:var(--primary-color); font-weight:900; }
+        .series-nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:40px; }
+        .series-nav a { border:1px solid var(--border-color); border-radius:999px; padding:10px 16px; color:var(--text-color); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CODEX // IA</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Introdução</a></li>
+                <li><a href="artigo-2-pilares-ia.html">3 Pilares</a></li>
+                <li><a href="artigo-3-ferramentas-ia.html">Ferramentas</a></li>
+                <li><a href="artigo-4-ia-na-pratica.html">IA na prática</a></li>
+                <li><a href="#">Newsletter</a></li>
+            </ul>
+            <a href="#" class="btn-assinar">Assinar Blog</a>
+        </div>
+    </header>
+
+    <main class="article-container">
+        <div class="meta-info">
+            <span>PUBLICADO · 14/12/2026</span>
+            <span>TEMPO DE LEITURA · 7 MIN</span>
+            <span>CATEGORIA · INTELIGÊNCIA ARTIFICIAL</span>
+            <span>NÍVEL · INICIANTE</span>
+            <span>LOCAL · PARÁ / BR</span>
+        </div>
+
+        <h1>Do conceito à prática: como usar IA sem deixar de pensar como desenvolvedor</h1>
+
+        <p>Nos <a href="artigo-3-ferramentas-ia.html">artigos anteriores</a>, nós saímos da teoria e chegamos às ferramentas que já fazem parte da rotina de muitos desenvolvedores: GitHub Copilot, ChatGPT e Cursor. Mas conhecer a ferramenta é só metade do caminho.</p>
+
+        <p>A outra metade é o método. Porque a mesma IA que acelera o aprendizado de um dev iniciante pode, se usada sem critério, criar um hábito perigoso: copiar, colar e torcer para funcionar.</p>
+
+        <div class="highlight-box">
+            <strong>Regra de ouro, parte 2:</strong> a IA é um copiloto, não o piloto. Ela pode sugerir, completar, explicar e corrigir — mas quem revisa, entende e assume a responsabilidade pelo código é você.
+        </div>
+
+        <h2>O problema não é usar IA. É usar sem entender.</h2>
+        <p>Quando a gente só copia e cola, pode até entregar mais rápido no curto prazo. O problema aparece depois: um bug que ninguém entende, uma função que não existe, uma biblioteca inventada ou uma solução que funciona hoje, mas vira um pesadelo para manter amanhã.</p>
+        <p>Produtividade de verdade não é gerar mais linhas de código. É resolver o problema certo, com clareza e segurança.</p>
+
+        <h2>Um método simples em 4 passos</h2>
+        <p><strong>1. Entenda antes de perguntar.</strong> Leia o erro, revise o código e formule uma hipótese. Uma boa pergunta muda completamente a qualidade da resposta.</p>
+        <p><strong>2. Peça explicação, não só solução.</strong> Em vez de “faz isso para mim”, pergunte por que o erro acontece, quais são as alternativas e o que você deve estudar para entender o conceito.</p>
+        <p><strong>3. Revise linha por linha.</strong> Se a IA sugeriu uma função ou biblioteca nova, confira na documentação. IA também erra — e, às vezes, erra com muita confiança.</p>
+        <p><strong>4. Transforme a resposta em estudo.</strong> Cada dúvida resolvida vira anotação, teste ou até tema de um novo artigo. É assim que a ferramenta vira aprendizado, e não dependência.</p>
+
+        <h2>Na prática: prompt fraco × prompt forte</h2>
+        <p>Imagine que seu código JavaScript quebrou ao tentar ler o nome de um usuário. Veja a diferença que a pergunta faz:</p>
+
+        <div class="prompt-box prompt-bad">
+            <div class="label">Prompt fraco</div>
+            <p>“Meu código deu erro. Corrige aí.”</p>
+            <p>Sem contexto, a IA chuta. E chute, em código, costuma virar outro bug.</p>
+        </div>
+
+        <div class="prompt-box prompt-good">
+            <div class="label">Prompt forte</div>
+            <p>“Estou aprendendo JavaScript. Este código deveria mostrar o nome do usuário, mas retorna o erro <em>Cannot read properties of undefined</em>. Não me dê só a correção: explique por que o erro acontece, mostre como investigar e sugira o que devo estudar para não repetir.”</p>
+        </div>
+
+        <pre><code>const usuario = buscarUsuario(10);
+
+// Se buscarUsuario() retornar undefined,
+// a linha abaixo quebra:
+console.log(usuario.nome);
+
+// Investigando antes de usar:
+console.log(usuario);
+
+// Uma forma segura de acessar:
+console.log(usuario?.nome ?? "Usuário não encontrado");</code></pre>
+
+        <p>Percebeu? No segundo caso, você não recebe só uma correção. Você aprende a investigar: conferir o que a função retorna, entender o erro e criar o hábito de validar os dados antes de usá-los. O operador <code>?.</code> evita o erro quando o valor não existe, e o <code>??</code> define um texto padrão. Esse aprendizado fica com você muito depois que a conversa com a IA termina.</p>
+
+        <h2>Checklist antes de aceitar uma resposta da IA</h2>
+        <ul class="check">
+            <li>Eu entendi o que cada linha do código sugerido faz?</li>
+            <li>As funções e bibliotecas citadas realmente existem? Conferi na documentação?</li>
+            <li>Testei a solução — inclusive com dados vazios, inválidos ou inesperados?</li>
+            <li>Sei explicar, com minhas palavras, por que essa solução funciona?</li>
+            <li>Anotei o que aprendi para não depender da mesma pergunta na próxima vez?</li>
+        </ul>
+        <p>Se a resposta para alguma dessas perguntas for “não”, ainda não é hora de colar o código. É hora de perguntar mais.</p>
+
+        <h2>Desafio da semana</h2>
+        <p>Escolha um erro ou uma dúvida real dos seus estudos e resolva usando o método deste artigo: formule uma hipótese, peça explicação (não só solução), revise a resposta e anote o aprendizado. Depois, tente resolver um problema parecido <strong>sem</strong> ajuda da IA.</p>
+        <p>Se você conseguir, a ferramenta cumpriu o papel dela: você ficou mais forte, e não mais dependente.</p>
+
+        <h2>Conclusão</h2>
+        <p>A Inteligência Artificial já é parte do presente da programação. Ignorar isso é ficar para trás. Mas usar IA sem critério também é um risco.</p>
+        <p>O equilíbrio que eu busco — e que vou continuar compartilhando aqui no CodeX // IA — é este: <strong>usar a IA para ir mais rápido, sem abrir mão de entender o caminho.</strong></p>
+        <p>E você: como tem usado IA nos estudos ou no trabalho? Ela tem sido uma aliada do seu aprendizado ou, às vezes, pensa por você?</p>
+
+        <nav class="series-nav" aria-label="Continue a série">
+            <a href="artigo-2-pilares-ia.html">← Artigo 2 · Os 3 pilares da IA</a>
+            <a href="artigo-3-ferramentas-ia.html">← Artigo 3 · Ferramentas de IA para devs</a>
+            <a href="index.html">Voltar para a página inicial</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>CODEX // IA</h3>
+                <p>Desmistificando a IA para iniciantes. Tecnologia, programação e inovação em um só lugar.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Tópicos</h3>
+                <ul>
+                    <li><a href="#">Inteligência Artificial</a></li>
+                    <li><a href="#">Ferramentas</a></li>
+                    <li><a href="#">Programação</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Blog</h3>
+                <ul>
+                    <li><a href="index.html">Últimas Publicações</a></li>
+                    <li><a href="#">Arquivo</a></li>
+                    <li><a href="#">Categorias</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <ul>
+                    <li><a href="#">Newsletter</a></li>
+                    <li><a href="#">Parcerias</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CodeX Blog. Todos os direitos reservados. Feito com 💙 no Pará / BR.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
