@@ -1,120 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IA na prática sem deixar de pensar | CodeX // IA</title>
-    <meta name="description" content="Como usar Inteligência Artificial para aprender programação e ganhar produtividade sem virar refém da ferramenta: método, exemplos de prompts e checklist para devs iniciantes.">
-    <style>
-        :root {
-            --bg-color: #0B1120; --card-bg: #161B2E; --header-footer-bg: #070B16;
-            --text-color: #E2E8F0; --text-muted: #94A3B8; --primary-color: #3B82F6;
-            --primary-hover: #2563EB; --border-color: #1E293B;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: var(--bg-color); color: var(--text-color);
-            font-family: 'Inter', 'Segoe UI', sans-serif; line-height: 1.7;
-        }
-        header {
-            background-color: var(--header-footer-bg); border-bottom: 1px solid var(--border-color);
-            padding: 20px 5%; position: sticky; top: 0; z-index: 100;
-        }
-        .nav-container {
-            max-width: 1200px; margin: 0 auto; display: flex;
-            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
-        }
-        .logo { color: #FFF; text-decoration: none; font-size: 1.5rem; font-weight: 700; }
-        .nav-links { list-style: none; display: flex; gap: 25px; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
-        .nav-links a:hover { color: #FFF; }
-        .btn-assinar {
-            background-color: var(--primary-color); color: #FFF; padding: 10px 20px;
-            border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
-        }
-        .btn-assinar:hover { background-color: var(--primary-hover); }
-        
-        .article-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .meta-info {
-            display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.8rem; color: var(--text-muted);
-            margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
-        }
-        h1 { font-size: 2.5rem; color: #FFF; margin-bottom: 25px; line-height: 1.2; }
-        h2 { color: var(--primary-color); margin-top: 40px; margin-bottom: 15px; font-size: 1.8rem; }
-        p { margin-bottom: 20px; }
-        a { color: var(--primary-color); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        
-        .article-image { width: 100%; border-radius: 8px; margin: 30px 0; border: 1px solid var(--border-color); }
-        .highlight-box {
-            background-color: var(--card-bg); border: 1px solid var(--border-color);
-            border-left: 4px solid var(--primary-color); padding: 20px; margin: 30px 0; border-radius: 6px;
-        }
-        .highlight-box strong { color: #FFF; }
-        
-        .back-btn {
-            display: inline-block; margin-top: 40px; margin-bottom: 60px; padding: 12px 24px;
-            border: 1px solid var(--border-color); border-radius: 6px; text-decoration: none; color: var(--text-color);
-        }
-        .back-btn:hover { background-color: var(--card-bg); text-decoration: none; }
-
-        footer {
-            background-color: var(--header-footer-bg); border-top: 1px solid var(--border-color);
-            padding: 50px 5% 20px; margin-top: 60px;
-        }
-        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
-        .footer-col h3 { color: #FFF; font-size: 1.1rem; margin-bottom: 20px; }
-        .footer-col p, .footer-col ul li a { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a { text-decoration: none; }
-        .footer-col ul li a:hover { color: var(--primary-color); }
-        .footer-bottom {
-            max-width: 1200px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--border-color);
-            text-align: center; color: var(--text-muted); font-size: 0.85rem;
-        }
-        
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            .nav-container { flex-direction: column; align-items: flex-start; }
-            .nav-links { flex-wrap: wrap; gap: 15px; margin-top: 10px; }
-            .footer-container { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 480px) {
-            .footer-container { grid-template-columns: 1fr; }
-            .btn-assinar { width: 100%; text-align: center; }
-        }
-
-        pre { background:#070B16; border:1px solid var(--border-color); border-radius:8px; padding:18px; overflow-x:auto; margin:20px 0; line-height:1.55; }
-        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.92em; }
-        .prompt-box { border:1px solid var(--border-color); border-radius:8px; padding:18px 20px; margin:16px 0; background:var(--card-bg); }
-        .prompt-box .label { font-size:.78rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
-        .prompt-bad { border-left:4px solid #F87171; } .prompt-bad .label { color:#FCA5A5; }
-        .prompt-good { border-left:4px solid #34D399; } .prompt-good .label { color:#6EE7B7; }
-        ul.check { list-style:none; margin:0 0 20px; }
-        ul.check li { padding:10px 0 10px 32px; position:relative; border-bottom:1px solid var(--border-color); }
-        ul.check li::before { content:"✓"; position:absolute; left:4px; color:var(--primary-color); font-weight:900; }
-        .series-nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:40px; }
-        .series-nav a { border:1px solid var(--border-color); border-radius:999px; padding:10px 16px; color:var(--text-color); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA na prática sem deixar de pensar | CodeX // IA</title>
+<meta name="description" content="Como usar IA para aprender programação e ganhar produtividade sem virar refém da ferramenta: método, prompts e checklist.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">CODEX // IA</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Introdução</a></li>
-                <li><a href="artigo-2-pilares-ia.html">3 Pilares</a></li>
-                <li><a href="artigo-3-ferramentas-ia.html">Ferramentas</a></li>
-                <li><a href="artigo-4-ia-na-pratica.html">IA na prática</a></li>
-                <li><a href="#">Newsletter</a></li>
-            </ul>
-            <a href="#" class="btn-assinar">Assinar Blog</a>
-        </div>
-    </header>
-
-    <main class="article-container">
+<div id="progress"></div><header class="site-header"><nav class="nav" aria-label="Navegação principal"><a class="logo" href="index.html">CODEX <b>//</b> <span>IA</span></a><ul class="nav-links"><li><a href="index.html" class="">Início</a></li><li><a href="index1.html" class="">O que é IA?</a></li><li><a href="artigo-2-pilares-ia.html" class="">3 Pilares</a></li><li><a href="artigo-3-ferramentas-ia.html" class="">Ferramentas</a></li><li><a href="artigo-4-ia-na-pratica.html" class="active">IA na prática</a></li></ul><a class="btn" href="artigo-4-ia-na-pratica.html">Ler o novo artigo</a></nav></header>
+<main class="article-wrap"><article class="article-card reveal">
         <div class="meta-info">
             <span>PUBLICADO · 14/12/2026</span>
             <span>TEMPO DE LEITURA · 7 MIN</span>
@@ -189,48 +84,7 @@ console.log(usuario?.nome ?? "Usuário não encontrado");</code></pre>
         <p>A Inteligência Artificial já é parte do presente da programação. Ignorar isso é ficar para trás. Mas usar IA sem critério também é um risco.</p>
         <p>O equilíbrio que eu busco — e que vou continuar compartilhando aqui no CodeX // IA — é este: <strong>usar a IA para ir mais rápido, sem abrir mão de entender o caminho.</strong></p>
         <p>E você: como tem usado IA nos estudos ou no trabalho? Ela tem sido uma aliada do seu aprendizado ou, às vezes, pensa por você?</p>
-
-        <nav class="series-nav" aria-label="Continue a série">
-            <a href="artigo-2-pilares-ia.html">← Artigo 2 · Os 3 pilares da IA</a>
-            <a href="artigo-3-ferramentas-ia.html">← Artigo 3 · Ferramentas de IA para devs</a>
-            <a href="index.html">Voltar para a página inicial</a>
-        </nav>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h3>CODEX // IA</h3>
-                <p>Desmistificando a IA para iniciantes. Tecnologia, programação e inovação em um só lugar.</p>
-            </div>
-            <div class="footer-col">
-                <h3>Tópicos</h3>
-                <ul>
-                    <li><a href="#">Inteligência Artificial</a></li>
-                    <li><a href="#">Ferramentas</a></li>
-                    <li><a href="#">Programação</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Blog</h3>
-                <ul>
-                    <li><a href="index.html">Últimas Publicações</a></li>
-                    <li><a href="#">Arquivo</a></li>
-                    <li><a href="#">Categorias</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Contato</h3>
-                <ul>
-                    <li><a href="#">Newsletter</a></li>
-                    <li><a href="#">Parcerias</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 CodeX Blog. Todos os direitos reservados. Feito com 💙 no Pará / BR.</p>
-        </div>
-    </footer>
-
+    <nav class="series-nav" aria-label="Navegação da série"><a href="artigo-3-ferramentas-ia.html"><small>← Artigo 03</small>Ferramentas de IA para Devs</a><a class="next" href="index.html"><small>Voltar →</small>Página inicial do blog</a></nav></article></main>
+<footer><div class="footer-grid"><div><a class="logo" href="index.html">CODEX <b>//</b> <span>IA</span></a><p style="margin-top:14px">Inteligência Artificial explicada de forma simples, prática e sem complicação — para devs iniciantes e humanos curiosos.</p></div><div><h3>Artigos</h3><ul><li><a href="index1.html">O que é IA?</a></li><li><a href="artigo-2-pilares-ia.html">Os 3 pilares</a></li><li><a href="artigo-3-ferramentas-ia.html">Ferramentas para devs</a></li><li><a href="artigo-4-ia-na-pratica.html">IA na prática</a></li></ul></div><div><h3>Blog</h3><ul><li><a href="index.html">Página inicial</a></li><li><a href="index.html#artigos">Todos os artigos</a></li><li><a href="index.html#sobre">Sobre o autor</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 CodeX // IA · Todos os direitos reservados</span><span>Feito com dados, código e café · Pará / BR</span></div></footer><button id="topBtn" aria-label="Voltar ao topo">↑</button><script src="script.js"></script>
 </body>
 </html>
