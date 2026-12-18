@@ -3,7 +3,7 @@ const progress=document.getElementById('progress');
 const topBtn=document.getElementById('topBtn');
 addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;if(progress)progress.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';if(topBtn)topBtn.classList.toggle('show',h.scrollTop>600)},{passive:true});
 if(topBtn)topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const input=document.getElementById('busca');const cards=[...document.querySelectorAll('[data-search]')];const empty=document.getElementById('sem-resultado');let filter='todos';
 function applyFilter(){const q=(input?.value||'').toLowerCase().trim();let visible=0;cards.forEach(c=>{const ok=(filter==='todos'||c.dataset.category===filter)&&(!q||c.dataset.search.toLowerCase().includes(q));c.classList.toggle('hidden',!ok);if(ok)visible++});if(empty)empty.classList.toggle('hidden',visible>0)}
