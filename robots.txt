@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.juniorgomesdev.com.br/sitemap.xml
